@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Sigma Infosys Security Operations Center — CCTV and VMS management portal." />
+  <title>Sigma Infosys | Security Operations Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <!-- Sign in screen. Demo mode is explicitly labelled; production auth is enabled by js/config.js. -->
+  <section id="auth-gate" class="auth-screen">
+    <div class="auth-visual">
+      <div class="auth-visual-top"><div class="brand-mark">SI</div><span>SIGMA <b>INFOSYS</b></span></div>
+      <div class="auth-visual-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> SECURITY OPERATIONS CENTER</div>
+        <h1>Clarity when<br><em>security matters.</em></h1>
+        <p>A unified command workspace for camera operations, incident response and security oversight.</p>
+      </div>
+      <div class="auth-visual-footer"><span>CONTROL</span><i></i><span>VISIBILITY</span><i></i><span>RESPONSE</span></div>
+      <div class="auth-visual-orbit orbit-one"></div><div class="auth-visual-orbit orbit-two"></div>
+    </div>
+    <div class="auth-panel-wrap">
+      <div class="auth-panel">
+        <div class="auth-mobile-brand"><div class="brand-mark">SI</div><span>SIGMA <b>INFOSYS</b></span></div>
+        <div class="auth-kicker">WELCOME BACK</div>
+        <h2>Sign in to your workspace</h2>
+        <p class="muted auth-intro">Use your authorized account to access the security portal.</p>
+        <form id="login-form" class="auth-form">
+          <label for="corp-email">Work email</label>
+          <div class="input-wrap"><span class="field-icon">@</span><input type="email" id="corp-email" placeholder="name@company.com" autocomplete="username" required /></div>
+          <label for="corp-pass">Password</label>
+          <div class="input-wrap"><span class="field-icon">▣</span><input type="password" id="corp-pass" placeholder="Enter your password" autocomplete="current-password" required /><button id="toggle-password" class="show-password" type="button" aria-label="Show password">Show</button></div>
+          <p id="auth-message" class="auth-message" role="status"></p>
+          <button id="signin-btn" class="btn btn-primary btn-block" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="auth-divider"><span>OR</span></div>
+        <div class="demo-box">
+          <div class="demo-heading"><span class="demo-indicator"></span><div><strong>Preview the interface</strong><small>Local demo workspace · sample data only</small></div></div>
+          <label for="demo-role">Demo access profile</label>
+          <select id="demo-role" class="control-input"><option value="Super Admin">Super Admin</option><option value="Security Operator">Security Operator</option><option value="Auditor">Auditor · read only</option></select>
+          <button id="demo-login-btn" class="btn btn-secondary btn-block" type="button">Open demo workspace <span>↗</span></button>
+        </div>
+        <p class="auth-footnote">Production sign-in requires your own Supabase project configuration. Demo mode does not authenticate real users.</p>
+      </div>
+      <div class="auth-copyright">© 2026 Sigma Infosys · Security Operations</div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="sidebar-brand" href="#overview" aria-label="Sigma Infosys home"><div class="brand-mark">SI</div><div><strong>Sigma Infosys</strong><small>SECURITY PLATFORM</small></div></a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="nav-menu" aria-label="Main navigation">
+          <button class="nav-item active" data-tab="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+          <button class="nav-item" data-tab="live"><span class="nav-icon">◉</span><span>Live cameras</span><span class="nav-count" id="nav-camera-count">09</span></button>
+          <button class="nav-item" data-tab="playback"><span class="nav-icon">▷</span><span>Recordings</span></button>
+          <button class="nav-item" data-tab="floorplan"><span class="nav-icon">⌖</span><span>Site map</span></button>
+          <button class="nav-item" data-tab="alerts"><span class="nav-icon">⚑</span><span>Incidents</span><span class="nav-badge" id="alert-badge">3</span></button>
+          <div class="nav-caption nav-caption-spaced">MANAGEMENT</div>
+          <button class="nav-item" data-tab="devices"><span class="nav-icon">▤</span><span>Device health</span></button>
+          <button class="nav-item" data-tab="users"><span class="nav-icon">♙</span><span>Access &amp; users</span></button>
+          <button class="nav-item" data-tab="audit"><span class="nav-icon">≋</span><span>Audit trail</span></button>
+          <button class="nav-item" data-tab="reports"><span class="nav-icon">▥</span><span>Reports</span></button>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="storage-mini"><div class="storage-head"><span>Storage usage</span><strong>68%</strong></div><div class="progress-track"><span style="width:68%"></span></div><small>68.4 TB of 100 TB · sample telemetry</small></div>
+        <button class="nav-item" data-tab="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="sidebar-help"><span class="help-icon">?</span><div><strong>Need assistance?</strong><small>View setup documentation</small></div><a href="docs/ARCHITECTURE_AND_SETUP.md" target="_blank" rel="noreferrer" aria-label="Open setup documentation">↗</a></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button id="mobile-menu-btn" class="icon-btn mobile-menu" type="button" aria-label="Open menu">☰</button><div><div class="breadcrumb">SIGMA INFOSYS <span>/</span> <b id="breadcrumb-current">OVERVIEW</b></div><h1 id="page-title">Overview</h1></div></div>
+        <div class="topbar-actions">
+          <div class="system-state"><span class="state-dot"></span><span id="connection-label">DEMO ENVIRONMENT</span></div>
+          <div class="topbar-clock"><strong id="clock-ist">--:--:--</strong><small>INDIA STANDARD TIME</small></div>
+          <button id="notifications-btn" class="icon-btn notification-btn" type="button" aria-label="Notifications">♧<span id="notification-dot"></span></button>
+          <div class="profile-menu"><div class="avatar" id="profile-avatar">SA</div><div class="profile-meta"><strong id="profile-name">SOC Admin</strong><small id="profile-role">Super Admin</small></div><button id="logout-btn" class="logout-btn" title="Sign out" type="button">↪</button></div>
+        </div>
+      </header>
+
+      <div id="notification-panel" class="notification-panel hidden"><div class="panel-heading"><strong>Notifications</strong><button id="close-notifications" class="icon-btn" type="button">×</button></div><div id="notification-list" class="notification-list"></div></div>
+
+      <main class="content-area">
+        <!-- OVERVIEW -->
+        <section id="tab-overview" class="tab-content active">
+          <div class="welcome-row"><div><div class="eyebrow eyebrow-dark">MONDAY · SECURITY OPERATIONS</div><h2>Good day. Here's your security overview.</h2><p class="muted">A live operational snapshot across your monitored facility.</p></div><div class="welcome-actions"><button class="btn btn-outline" data-go-tab="audit" type="button">View activity <span>↗</span></button><button class="btn btn-primary" data-go-tab="live" type="button">Open camera wall <span>→</span></button></div></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Total cameras</span><span class="metric-icon blue">◉</span></div><div class="metric-value" id="metric-cameras">09</div><div class="metric-foot"><span class="metric-positive">● Fleet overview</span><span>Across 4 zones</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Online devices</span><span class="metric-icon green">⌁</span></div><div class="metric-value" id="metric-online">09 <small>/ 09</small></div><div class="metric-foot"><span class="metric-positive">● Device status</span><span id="online-foot">All connected</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Open incidents</span><span class="metric-icon amber">⚑</span></div><div class="metric-value" id="metric-alerts">03</div><div class="metric-foot"><span class="metric-warning">Needs review</span><button class="text-link" data-go-tab="alerts" type="button">Review alerts →</button></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Storage utilization</span><span class="metric-icon purple">▤</span></div><div class="metric-value">68.4<small> TB</small></div><div class="metric-foot"><span>68.4% of allocated</span><span>100 TB quota</span></div><div class="metric-progress"><span style="width:68.4%"></span></div></article>
+          </div>
+          <div class="overview-grid">
+            <section class="panel overview-camera-panel"><div class="panel-heading"><div><h3>Camera activity</h3><p>Selected live views · illustrative simulation</p></div><button class="text-link" data-go-tab="live" type="button">View all cameras →</button></div><div id="overview-camera-list" class="overview-camera-list"></div></section>
+            <section class="panel incident-panel"><div class="panel-heading"><div><h3>Priority incidents</h3><p>Latest events requiring attention</p></div><button class="icon-btn subtle" data-go-tab="alerts" type="button" aria-label="View incidents">↗</button></div><div id="overview-alert-list" class="overview-alert-list"></div></section>
+          </div>
+          <section class="panel activity-panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Latest actions recorded in this session</p></div><button class="text-link" data-go-tab="audit" type="button">Full audit trail →</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>TIME</th><th>USER</th><th>ACTIVITY</th><th>RESOURCE</th><th>RESULT</th></tr></thead><tbody id="overview-audit-body"></tbody></table></div></section>
+        </section>
+
+        <!-- LIVE CAMERA WALL -->
+        <section id="tab-live" class="tab-content">
+          <div class="section-intro"><div><div class="eyebrow eyebrow-dark">VIDEO MANAGEMENT</div><h2>Live camera wall</h2><p class="muted">Monitor cameras by location and open a camera for controls.</p></div><div class="intro-actions"><button class="btn btn-outline" id="refresh-cameras-btn" type="button">↻ Refresh</button><button id="lockdown-btn" class="btn btn-outline" type="button">◈ Lockdown simulation</button><button class="btn btn-primary" id="add-camera-btn" type="button">＋ Add camera</button></div></div>
+          <div class="toolbar-card"><div class="search-field"><span>⌕</span><input id="camera-search" type="search" placeholder="Search cameras by name or ID" /></div><div class="toolbar-filters"><select id="zone-filter" class="control-input"><option value="ALL">All facility zones</option><option value="HQ Lobby">HQ Main Lobby</option><option value="Server Room">Server Room</option><option value="R&amp;D Wing">R&amp;D Wing</option><option value="Perimeter">Perimeter</option></select><div class="view-toggle"><button class="layout-btn" data-grid="1" type="button" title="Single view">▣</button><button class="layout-btn" data-grid="2" type="button" title="Four views">▦</button><button class="layout-btn active" data-grid="3" type="button" title="Nine views">▩</button></div></div></div>
+          <div class="stream-notice"><span class="notice-icon">i</span><span>Preview mode: camera tiles are generated visual simulations. Connect a compatible WebRTC/RTSP gateway to display real camera streams.</span><span class="notice-tag">SIMULATED FEEDS</span></div>
+          <div id="camera-grid" class="camera-grid grid-3"></div>
+        </section>
+
+        <!-- PLAYBACK -->
+        <section id="tab-playback" class="tab-content">
+          <div class="section-intro"><div><div class="eyebrow eyebrow-dark">VIDEO ARCHIVE</div><h2>Recordings &amp; evidence</h2><p class="muted">Review a camera timeline and prepare an evidence manifest.</p></div><span class="status-chip neutral">ARCHIVE DEMO</span></div>
+          <div class="playback-layout"><div class="panel playback-player-card"><div class="player-header"><div><h3 id="playback-cam-title">CAM-01 · HQ Main Atrium</h3><p>Sample archive preview · timeline is illustrative</p></div><div class="player-controls"><select id="playback-cam-select" class="control-input"></select><select id="playback-speed" class="control-input"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><button id="open-export-btn" class="btn btn-primary btn-sm" type="button">Export manifest</button></div></div><div class="canvas-wrapper large"><canvas id="playback-canvas" width="960" height="440" aria-label="Simulated archived camera preview"></canvas><div class="canvas-watermark">SAMPLE FOOTAGE · NOT A LIVE CAMERA</div></div><div class="timeline-box"><div class="timeline-header"><span>Timeline <strong id="scrubber-time">14:20:00 IST</strong></span><div class="timeline-legend"><span><i class="legend-dot amber"></i> Motion</span><span><i class="legend-dot red"></i> Incident</span><span><i class="legend-dot blue"></i> Continuous</span></div></div><input type="range" id="timeline-scrubber" min="0" max="1439" value="860" /><div id="timeline-markers" class="timeline-markers"></div></div></div>
+            <aside class="panel retention-panel"><div class="panel-heading"><div><h3>Archive storage</h3><p>Sample storage allocation</p></div></div><div class="storage-donut"><div><strong>68.4%</strong><small>USED</small></div></div><div class="storage-legend"><div><span><i class="legend-dot blue"></i> Hot storage</span><b>18.2 TB</b></div><div><span><i class="legend-dot purple"></i> Compliance archive</span><b>50.2 TB</b></div><div><span><i class="legend-dot gray"></i> Available</span><b>31.6 TB</b></div></div><div class="panel-separator"></div><h4>Key events</h4><ul id="playback-event-list" class="event-list"></ul><p class="fine-print">This demo does not connect to object storage or retrieve recorded video.</p></aside></div>
+        </section>
+
+        <!-- SITE MAP -->
+        <section id="tab-floorplan" class="tab-content"><div class="section-intro"><div><div class="eyebrow eyebrow-dark">FACILITY VIEW</div><h2>Site map &amp; camera positions</h2><p class="muted">Select a camera marker to inspect its details.</p></div><span class="status-chip neutral">TOWER A · SAMPLE PLAN</span></div><div class="panel floorplan-container"><div class="floorplan-head"><div><h3>Sigma Infosys · Tower A</h3><p>Illustrative camera placement across four security zones</p></div><div class="map-legend"><span><i class="legend-dot green"></i> Online</span><span><i class="legend-dot red"></i> Alert</span></div></div><svg id="campus-svg" viewBox="0 0 900 480" class="campus-map" role="img" aria-label="Illustrative floor plan with camera positions"><defs><pattern id="mapGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#243248" stroke-width=".8"/></pattern></defs><rect x="20" y="20" width="860" height="440" rx="16" fill="url(#mapGrid)" stroke="#33445e" stroke-width="2"/><rect x="45" y="45" width="255" height="175" rx="8" class="map-zone"/><text x="64" y="76" class="map-zone-label">HQ MAIN LOBBY</text><rect x="320" y="45" width="255" height="175" rx="8" class="map-zone restricted"/><text x="340" y="76" class="map-zone-label">TIER-4 SERVER VAULT</text><rect x="595" y="45" width="260" height="365" rx="8" class="map-zone"/><text x="615" y="76" class="map-zone-label">R&amp;D ENGINEERING</text><rect x="45" y="240" width="530" height="170" rx="8" class="map-zone"/><text x="64" y="272" class="map-zone-label">PERIMETER &amp; PARKING</text><g id="svg-camera-nodes"></g></svg><div class="map-footnote">Map geometry is sample data. Verify positions against your actual site plan before operational use.</div></div></section>
+
+        <!-- INCIDENTS -->
+        <section id="tab-alerts" class="tab-content"><div class="section-intro"><div><div class="eyebrow eyebrow-dark">INCIDENT RESPONSE</div><h2>Incidents &amp; AI alerts</h2><p class="muted">Review event records and acknowledge incidents assigned to your role. Demo incidents are illustrative sample records, not actual AI detections.</p></div><button id="simulate-alert-btn" class="btn btn-outline" type="button">＋ Generate demo alert</button></div><div class="incident-summary"><div><span>All incidents</span><strong id="alerts-total">03</strong></div><div><span>Awaiting review</span><strong class="text-red" id="alerts-open">03</strong></div><div><span>Acknowledged</span><strong class="text-green" id="alerts-ack">00</strong></div></div><div id="alerts-container" class="alerts-grid"></div></section>
+
+        <!-- DEVICES -->
+        <section id="tab-devices" class="tab-content"><div class="section-intro"><div><div class="eyebrow eyebrow-dark">INFRASTRUCTURE</div><h2>Device health</h2><p class="muted">Camera inventory, firmware and connectivity summary.</p></div><button id="export-devices-btn" class="btn btn-outline" type="button">↓ Export inventory</button></div><div class="metric-grid compact-metrics"><article class="metric-card"><div class="metric-top"><span>Registered devices</span><span class="metric-icon blue">▤</span></div><div class="metric-value" id="device-total">09</div></article><article class="metric-card"><div class="metric-top"><span>Online</span><span class="metric-icon green">⌁</span></div><div class="metric-value" id="device-online">09</div></article><article class="metric-card"><div class="metric-top"><span>Attention required</span><span class="metric-icon amber">!</span></div><div class="metric-value" id="device-attention">00</div></article></div><div class="panel table-panel"><div class="panel-heading"><div><h3>Camera fleet</h3><p>Device configuration registry</p></div><div class="search-field compact-search"><span>⌕</span><input id="device-search" type="search" placeholder="Filter inventory" /></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>CAMERA</th><th>LOCATION</th><th>NETWORK</th><th>RESOLUTION</th><th>BITRATE</th><th>FIRMWARE</th><th>STATUS</th><th></th></tr></thead><tbody id="device-table-body"></tbody></table></div></div></section>
+
+        <!-- USERS -->
+        <section id="tab-users" class="tab-content"><div class="section-intro"><div><div class="eyebrow eyebrow-dark">IDENTITY &amp; ACCESS</div><h2>Access &amp; users</h2><p class="muted">Review workspace access and role assignments.</p></div><button id="add-user-btn" class="btn btn-primary" type="button">＋ Add demo user</button></div><div class="stream-notice"><span class="notice-icon">i</span><span>Demo users are stored in this browser session only. For production, create/invite accounts through Supabase Auth, then assign roles in the profiles table.</span></div><div class="panel table-panel"><div class="panel-heading"><div><h3>Workspace members</h3><p id="user-count-label">3 users · sample directory</p></div><span class="status-chip neutral">ROLE-BASED ACCESS</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>MEMBER</th><th>EMAIL</th><th>ROLE</th><th>ACCESS</th><th>ADDED</th><th></th></tr></thead><tbody id="users-table-body"></tbody></table></div></div><div class="role-cards"><article class="role-card"><span class="role-symbol admin">✦</span><h3>Super Admin</h3><p>Full workspace administration, users, devices and system settings.</p></article><article class="role-card"><span class="role-symbol operator">◉</span><h3>Security Operator</h3><p>Monitor cameras, operate controls and respond to incidents.</p></article><article class="role-card"><span class="role-symbol auditor">▤</span><h3>Auditor</h3><p>Read-only access to approved records, playback and audit information.</p></article></div></section>
+
+        <!-- AUDIT -->
+        <section id="tab-audit" class="tab-content"><div class="section-intro"><div><div class="eyebrow eyebrow-dark">COMPLIANCE</div><h2>Audit trail</h2><p class="muted">Session activity log. Production audit events are stored in Supabase when configured.</p></div><button id="export-audit-csv" class="btn btn-outline" type="button">↓ Export CSV</button></div><div class="panel table-panel"><div class="panel-heading"><div><h3>Recorded activity</h3><p id="audit-count-label">Recent actions</p></div><div class="search-field compact-search"><span>⌕</span><input id="audit-search" type="search" placeholder="Search activity" /></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>TIMESTAMP</th><th>USER / ROLE</th><th>ACTION</th><th>RESOURCE</th><th>SOURCE</th></tr></thead><tbody id="audit-table-body"></tbody></table></div></div></section>
+
+        <!-- REPORTS -->
+        <section id="tab-reports" class="tab-content"><div class="section-intro"><div><div class="eyebrow eyebrow-dark">INSIGHTS &amp; EXPORTS</div><h2>Reports</h2><p class="muted">Create downloadable summaries from the data available in this workspace.</p></div></div><div class="report-grid"><article class="report-card"><span class="report-icon blue">▤</span><div><h3>Camera inventory</h3><p>Device IDs, zones, network details and health status.</p></div><button class="btn btn-outline" id="report-cameras-btn" type="button">Download CSV ↓</button></article><article class="report-card"><span class="report-icon amber">⚑</span><div><h3>Incident register</h3><p>Alert severity, source camera, response and status.</p></div><button class="btn btn-outline" id="report-alerts-btn" type="button">Download CSV ↓</button></article><article class="report-card"><span class="report-icon purple">≋</span><div><h3>Audit activity</h3><p>Actions captured during this session or synced from the database.</p></div><button class="btn btn-outline" id="report-audit-btn" type="button">Download CSV ↓</button></article><article class="report-card"><span class="report-icon green">▦</span><div><h3>Operations snapshot</h3><p>Current device, incident and storage summary in JSON format.</p></div><button class="btn btn-outline" id="report-snapshot-btn" type="button">Download JSON ↓</button></article></div><p class="fine-print report-disclaimer">Exports contain the data currently loaded in the portal. They are not certified compliance reports and do not include actual video evidence.</p></section>
+
+        <!-- SETTINGS -->
+        <section id="tab-settings" class="tab-content"><div class="section-intro"><div><div class="eyebrow eyebrow-dark">WORKSPACE CONFIGURATION</div><h2>Settings</h2><p class="muted">Portal preferences and integration status.</p></div></div><div class="settings-grid"><section class="panel settings-panel"><div class="panel-heading"><div><h3>Workspace preferences</h3><p>Personal interface settings</p></div></div><div class="setting-row"><div><strong>Light appearance</strong><small>Switch to a brighter interface theme.</small></div><label class="switch"><input id="theme-toggle" type="checkbox" /><span></span></label></div><div class="setting-row"><div><strong>Desktop notifications</strong><small>Show in-app notification toasts for new events.</small></div><label class="switch"><input id="toast-toggle" type="checkbox" checked /><span></span></label></div><div class="setting-row"><div><strong>Compact camera tiles</strong><small>Reduce tile spacing in the camera wall.</small></div><label class="switch"><input id="compact-toggle" type="checkbox" /><span></span></label></div></section><section class="panel settings-panel"><div class="panel-heading"><div><h3>Integrations</h3><p>Connection status and readiness</p></div></div><div class="integration-row"><span class="integration-mark supabase-mark">S</span><div><strong>Supabase</strong><small id="supabase-config-status">Not configured · local demo</small></div><span class="status-chip neutral" id="supabase-status-chip">NOT CONNECTED</span></div><div class="integration-row"><span class="integration-mark video-mark">▶</span><div><strong>Video gateway</strong><small>WebRTC/RTSP stream source not configured</small></div><span class="status-chip neutral">PLANNED</span></div><div class="integration-row"><span class="integration-mark cloud-mark">▤</span><div><strong>Evidence storage</strong><small>Private bucket is defined in the SQL setup script</small></div><span class="status-chip neutral">NOT CONNECTED</span></div><div class="panel-separator"></div><p class="fine-print">Set your own Supabase URL and publishable/anon key in <code>js/config.js</code>, then run <code>supabase/schema.sql</code> in the new project's SQL Editor. Never put a service-role key in browser code.</p><a class="text-link" href="docs/ARCHITECTURE_AND_SETUP.md" target="_blank" rel="noreferrer">Read setup guide ↗</a></section></div></section>
+      </main>
+      <footer class="app-footer"><span>© 2026 Sigma Infosys</span><span>Security Operations Center <i></i> <span id="footer-environment">Demo workspace</span></span></footer>
+    </div>
+  </div>
+
+  <!-- PTZ / CAMERA DETAIL MODAL -->
+  <div id="ptz-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ptz-cam-title"><div class="modal-card modal-wide"><div class="modal-header"><div><div class="eyebrow eyebrow-dark">CAMERA DETAIL</div><h3 id="ptz-cam-title">Camera controls</h3></div><button id="close-ptz-btn" class="icon-btn" type="button" aria-label="Close">×</button></div><div class="ptz-body"><div class="ptz-preview"><canvas id="ptz-canvas" width="640" height="360"></canvas><div class="preview-caption"><span class="state-dot"></span> PREVIEW SIMULATION <span id="ptz-camera-code"></span></div></div><div class="ptz-controls-panel"><h4>Pan · Tilt · Zoom</h4><p class="muted small-text">Local preview controls only; connect a camera gateway to dispatch hardware commands.</p><div class="dpad"><button class="ptz-key" data-ptz="up" type="button">↑</button><div class="dpad-mid"><button class="ptz-key" data-ptz="left" type="button">←</button><button class="ptz-key ptz-center" data-ptz="reset" type="button">⌖</button><button class="ptz-key" data-ptz="right" type="button">→</button></div><button class="ptz-key" data-ptz="down" type="button">↓</button></div><div class="zoom-head"><label for="ptz-zoom">Optical zoom</label><strong id="zoom-val">1.0×</strong></div><input type="range" id="ptz-zoom" min="1" max="4" step="0.1" value="1" /><div class="ptz-actions"><button id="snapshot-btn" class="btn btn-primary btn-block" type="button">Capture preview snapshot</button><button id="ptt-btn" class="btn btn-outline btn-block" type="button" disabled title="Requires a SIP/intercom integration">Intercom · integration required</button></div><p id="ptz-feedback" class="feedback-text" role="status"></p></div></div></div></div>
+
+  <!-- EXPORT MANIFEST MODAL -->
+  <div id="export-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="export-title"><div class="modal-card modal-small"><div class="modal-header"><div><div class="eyebrow eyebrow-dark">EVIDENCE WORKFLOW</div><h3 id="export-title">Prepare evidence manifest</h3></div><button id="close-export-btn" class="icon-btn" type="button" aria-label="Close">×</button></div><p class="muted small-text">This creates a local JSON manifest for the selected time range. It does not extract or upload video.</p><div class="form-group"><label for="export-cam-name">Camera source</label><input id="export-cam-name" class="control-input" readonly /></div><div class="form-row"><div class="form-group"><label for="export-start">Start time</label><input id="export-start" class="control-input" type="time" value="14:15" /></div><div class="form-group"><label for="export-end">End time</label><input id="export-end" class="control-input" type="time" value="14:25" /></div></div><div id="share-link-result" class="manifest-result hidden"></div><button id="generate-share-link" class="btn btn-primary btn-block" type="button">Generate &amp; download manifest</button></div></div>
+
+  <!-- ADD / EDIT CAMERA MODAL -->
+  <div id="camera-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="camera-modal-title"><div class="modal-card modal-small"><div class="modal-header"><div><div class="eyebrow eyebrow-dark">DEVICE MANAGEMENT</div><h3 id="camera-modal-title">Add camera</h3></div><button class="icon-btn" data-close-modal="camera-modal" type="button" aria-label="Close">×</button></div><form id="camera-form"><input type="hidden" id="camera-edit-id" /><div class="form-group"><label for="camera-name">Camera name</label><input id="camera-name" class="control-input" required maxlength="90" placeholder="e.g. South entrance" /></div><div class="form-row"><div class="form-group"><label for="camera-zone">Facility zone</label><select id="camera-zone" class="control-input"><option>HQ Lobby</option><option>Server Room</option><option>R&amp;D Wing</option><option>Perimeter</option></select></div><div class="form-group"><label for="camera-resolution">Resolution</label><select id="camera-resolution" class="control-input"><option>4K UHD / 30fps</option><option>4K IR / 60fps</option><option>2K QHD / 30fps</option><option>1080p / 30fps</option></select></div></div><div class="form-row"><div class="form-group"><label for="camera-ip">IP address</label><input id="camera-ip" class="control-input" placeholder="10.24.10.20" /></div><div class="form-group"><label for="camera-bitrate">Bitrate</label><input id="camera-bitrate" class="control-input" placeholder="8.4 Mbps" /></div></div><div class="modal-actions"><button id="delete-camera-btn" class="btn btn-danger-outline hidden" type="button">Delete camera</button><span class="modal-actions-spacer"></span><button class="btn btn-outline" data-close-modal="camera-modal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save camera</button></div></form></div></div>
+
+  <!-- ADD DEMO USER MODAL -->
+  <div id="user-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="user-modal-title"><div class="modal-card modal-small"><div class="modal-header"><div><div class="eyebrow eyebrow-dark">ACCESS MANAGEMENT</div><h3 id="user-modal-title">Add demo user</h3></div><button class="icon-btn" data-close-modal="user-modal" type="button" aria-label="Close">×</button></div><form id="user-form"><div class="form-group"><label for="user-name">Full name</label><input id="user-name" class="control-input" required /></div><div class="form-group"><label for="user-email">Work email</label><input id="user-email" class="control-input" type="email" required /></div><div class="form-group"><label for="user-role">Access role</label><select id="user-role" class="control-input"><option>Security Operator</option><option>Auditor</option><option>Super Admin</option></select></div><div class="modal-actions"><button class="btn btn-outline" data-close-modal="user-modal" type="button">Cancel</button><button class="btn btn-primary" type="submit">Add to demo</button></div></form></div></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

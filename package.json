@@ -1,0 +1,16 @@
+{
+  "name": "sigma-infosys-cctv-portal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sigma Infosys Security Operations Center portal and optional trusted API",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "check": "node --check backend/server.js && node --check js/app.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.89.0",
+    "dotenv": "16.4.7",
+    "express": "4.21.2"
+  }
+}
